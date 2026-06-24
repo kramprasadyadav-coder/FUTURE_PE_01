@@ -1,0 +1,28 @@
+export type Tone = "Friendly" | "Professional" | "Premium" | "Simple";
+export type BusinessType =
+  | "Salon" | "Cafe" | "Restaurant" | "Clinic"
+  | "Coaching Institute" | "Agency" | "Freelancer";
+
+export interface GeneratorInput {
+  businessName: string;
+  businessType: BusinessType;
+  location: string;
+  targetCustomers: string;
+  mainServices: string;
+  uniqueSellingPoint: string;
+  tone: Tone;
+}
+
+export interface ServiceCopy {
+  name: string;
+  description: string;
+  benefits: string[];
+}
+
+export interface GeneratedCopy {
+  homepage: { headline: string; subheadline: string; introduction: string };
+  services: ServiceCopy[];
+  cta: { booking: string; contact: string; trust: string };
+}
+
+export const PROMPT_TEMPLATE = `You are an expert website copywriter. Generate conversion-focused website content for a local business. Use the provided business details. Create clear value propositions, persuasive CTAs, and customer-focused language.`;

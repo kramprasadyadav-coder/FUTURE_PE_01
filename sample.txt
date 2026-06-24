@@ -1,0 +1,31 @@
+import type { GeneratedCopy } from "./copy-types";
+
+export const SAMPLE_COPY: GeneratedCopy = {
+  homepage: {
+    headline: "Glow Beauty Salon — Where Vijayawada Comes to Shine",
+    subheadline: "Premium hair, skin, and bridal services delivered by award-winning stylists in the heart of the city.",
+    introduction: "At Glow Beauty Salon, every visit is designed around you. From signature hair transformations to luxurious facials and flawless bridal looks, our expert team blends international techniques with personalized care.",
+  },
+  services: [
+    {
+      name: "Signature Hair Styling",
+      description: "Cuts, color, smoothening, and keratin treatments crafted by senior stylists using premium L'Oréal and Schwarzkopf products.",
+      benefits: ["Personalized consultation for face shape and lifestyle", "Damage-free color and smoothening systems", "Long-lasting shine and salon-finish at home"],
+    },
+    {
+      name: "Advanced Skin & Facials",
+      description: "Result-driven facials, clean-ups, and skin therapies using dermatologist-approved formulations for every skin type.",
+      benefits: ["Visible glow from the very first session", "Targeted treatments for acne, pigmentation, and aging", "Calm, hygienic, single-use product protocol"],
+    },
+    {
+      name: "Bridal & Pre-Bridal Packages",
+      description: "Complete bridal journeys covering skin prep, hair, makeup trials, and the big day — curated for South Indian brides.",
+      benefits: ["Trial sessions so you love every look in advance", "HD airbrush makeup that lasts 12+ hours", "On-location services across Vijayawada"],
+    },
+  ],
+  cta: {
+    booking: "Book your Glow appointment in 30 seconds — choose your service, pick a slot, and walk in to your best look yet.",
+    contact: "Have a question about a service or package? WhatsApp our beauty advisors and get a personalized recommendation today.",
+    trust: "Trusted by 5,000+ happy clients across Vijayawada. Rated 4.9★ on Google for hair, skin, and bridal services.",
+  },
+};

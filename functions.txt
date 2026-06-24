@@ -1,0 +1,59 @@
+import { createServerFn } from "@tanstack/react-start";
+import { generateText, Output } from "ai";
+import { z } from "zod";
+import { createLovableAiGatewayProvider } from "./ai-gateway.server";
+import { PROMPT_TEMPLATE, type GeneratedCopy } from "./copy-types";
+
+const InputSchema = z.object({
+  businessName: z.string().min(1),
+  businessType: z.string().min(1),
+  location: z.string().min(1),
+  targetCustomers: z.string().min(1),
+  mainServices: z.string().min(1),
+  uniqueSellingPoint: z.string().min(1),
+  tone: z.enum(["Friendly", "Professional", "Premium", "Simple"]),
+});
+
+const OutputSchema = z.object({
+  homepage: z.object({
+    headline: z.string(), subheadline: z.string(), introduction: z.string(),
+  }),
+  services: z.array(z.object({
+    name: z.string(), description: z.string(), benefits: z.array(z.string()),
+  })).min(1),
+  cta: z.object({ booking: z.string(), contact: z.string(), trust: z.string() }),
+});
+
+export const generateCopy = createServerFn({ method: "POST" })
+  .inputValidator((data: unknown) => InputSchema.parse(data))
+  .handler(async ({ data }): Promise<GeneratedCopy> => {
+    const key = process.env.LOVABLE_API_KEY;
+    if (!key) throw new Error("Missing LOVABLE_API_KEY");
+    const gateway = createLovableAiGatewayProvider(key);
+
+    const userPrompt = `Business details:
+- Name: ${data.businessName}
+- Type: ${data.businessType}
+- Location: ${data.location}
+- Target Customers: ${data.targetCustomers}
+- Main Services: ${data.mainServices}
+- Unique Selling Point: ${data.uniqueSellingPoint}
+- Preferred Tone: ${data.tone}
+
+Generate the website copy as structured JSON. Include 3-5 services, each with a short name, 1-2 sentence description, and 3 benefit bullets. Make CTAs persuasive and locally relevant.`;
+
+    try {
+      const { experimental_output } = await generateText({
+        model: gateway("google/gemini-3-flash-preview"),
+        system: PROMPT_TEMPLATE,
+        prompt: userPrompt,
+        experimental_output: Output.object({ schema: OutputSchema }),
+      });
+      return experimental_output as GeneratedCopy;
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      if (message.includes("429")) throw new Error("Rate limit reached. Please try again in a moment.");
+      if (message.includes("402")) throw new Error("AI credits exhausted. Please add credits to continue.");
+      throw new Error(`Generation failed: ${message}`);
+    }
+  });
